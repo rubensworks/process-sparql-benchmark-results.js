@@ -1,6 +1,6 @@
 {
   "name": "@rubensworks/process-sparql-benchmark-results",
-  "version": "1.4.2",
+  "version": "1.5.0",
   "description": "Personal tools to post-process query results from SPARQL benchmarks",
   "license": "MIT",
   "homepage": "https://github.com/rubensworks/process-sparql-benchmark-results.js#readme",

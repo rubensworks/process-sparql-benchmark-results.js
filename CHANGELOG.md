@@ -1,6 +1,12 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+<a name="v1.5.0"></a>
+## [v1.5.0](https://github.com/rubensworks/process-sparql-benchmark-results.js/compare/v1.4.2...v1.5.0) - 2026-12-26
+
+### Added
+* [Add useCase option to name BSBM update queries (#55)](https://github.com/rubensworks/process-sparql-benchmark-results.js/commit/32d6163f79c1af364b7498e941807d41020af333)
+
 <a name="v1.4.2"></a>
 ## [v1.4.2](https://github.com/rubensworks/process-sparql-benchmark-results.js/compare/v1.4.1...v1.4.2) - 2026-11-18
 
