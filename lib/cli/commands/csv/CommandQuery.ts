@@ -101,6 +101,6 @@ export function handler(argv: Record<string, any>): Promise<void> {
     }
 
     // Close output CSV file
-    serializer.close();
+    await serializer.close();
   }));
 }

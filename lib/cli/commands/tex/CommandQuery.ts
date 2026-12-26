@@ -1,5 +1,6 @@
 import * as fs from 'fs';
 import Path from 'path';
+import { finished } from 'stream/promises';
 
 import type { Argv } from 'yargs';
 import { instantiateTemplate } from '../../../TemplateUtils';
@@ -233,7 +234,8 @@ export function handler(argv: Record<string, any>): Promise<void> {
     for (const [ key, columns ] of Object.entries(outputCsvEntries)) {
       csvOutputStream.write(`${key};${columns.join(';')}\n`);
     }
-    csvOutputStream.close();
+    csvOutputStream.end();
+    await finished(csvOutputStream);
 
     // Shift color list by a number of elements
     const prependPlotLines = argv.shiftColorList > 0 ? `\\pgfplotsset{cycle list shift=${argv.shiftColorList}}\n` : '';
