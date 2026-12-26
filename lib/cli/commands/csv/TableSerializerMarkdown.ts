@@ -1,4 +1,5 @@
 import type fs from 'fs';
+import { finished } from 'stream/promises';
 import type { ITableSerializer } from './ITableSerializer';
 
 export class TableSerializerMarkdown implements ITableSerializer {
@@ -32,7 +33,8 @@ export class TableSerializerMarkdown implements ITableSerializer {
     this.os.write(sb);
   }
 
-  public close(): void {
-    this.os.close();
+  public async close(): Promise<void> {
+    this.os.end();
+    await finished(this.os);
   }
 }

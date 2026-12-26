@@ -1,4 +1,5 @@
 import type * as fs from 'fs';
+import { finished } from 'stream/promises';
 import type { ITableSerializer } from './ITableSerializer';
 
 export class TableSerializerCsv implements ITableSerializer {
@@ -14,7 +15,8 @@ export class TableSerializerCsv implements ITableSerializer {
     this.os.write(`${columns.join(';')}\n`);
   }
 
-  public close(): void {
-    this.os.close();
+  public async close(): Promise<void> {
+    this.os.end();
+    await finished(this.os);
   }
 }

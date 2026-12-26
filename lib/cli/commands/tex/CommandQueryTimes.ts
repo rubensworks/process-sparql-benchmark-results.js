@@ -1,5 +1,6 @@
 import * as fs from 'fs';
 import Path from 'path';
+import { finished } from 'stream/promises';
 
 import type { Argv } from 'yargs';
 import { instantiateTemplate } from '../../../TemplateUtils';
@@ -113,7 +114,8 @@ export function handler(argv: Record<string, any>): Promise<void> {
       }
       csvOutputStream.write(`\n`);
     }
-    csvOutputStream.close();
+    csvOutputStream.end();
+    await finished(csvOutputStream);
 
     // Prepare bar lines
     const lines = experimentNames
